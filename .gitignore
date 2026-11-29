@@ -1,0 +1,14 @@
+# Secrets - NEVER commit these (assignment requirement)
+.env
+.env.*
+!.env.example
+
+# Dependencies and logs
+node_modules/
+npm-debug.log*
+*.log
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,18 @@
+{
+  "name": "real-lab-tracker",
+  "version": "1.0.0",
+  "description": "Real Lab - a simple fitness & calorie profile tracker (Node, Express, MongoDB, EJS)",
+  "private": true,
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node scripts/seed.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "mongoose": "^8.4.0"
+  }
+}
