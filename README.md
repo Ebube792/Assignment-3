@@ -4,8 +4,8 @@ INFR3120 Assignment 3 - a CRUD web app built with **Node.js, Express, MongoDB/Mo
 
 Real Lab turns a person's age, height, weight, activity level and goal into a daily calorie target. Each profile is saved in MongoDB and can be viewed, edited and deleted.
 
-> Live site: 
-> GitHub repo: 
+> Live site: https://assignment-3-z6sb.onrender.com
+> GitHub repo: https://github.com/Ebube792/Assignment-3.git
 
 ## Features
 
