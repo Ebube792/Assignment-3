@@ -1,0 +1,69 @@
+<%- include('../partials/header') %>
+
+<!-- Public list of every document in the profiles collection -->
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h2 mb-0">Profiles</h1>
+    <a href="/profiles/new" class="btn btn-teal">New profile</a>
+  </div>
+
+  <% if (profiles.length === 0) { %>
+    <div class="card-box text-center">
+      <p class="mb-3">No profiles yet.</p>
+      <a href="/profiles/new" class="btn btn-teal">Create the first one</a>
+    </div>
+  <% } else { %>
+    <div class="table-responsive card-box p-0">
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Name</th><th>Age</th><th>Height</th><th>Weight</th><th>Activity</th><th>Goal</th><th>Daily calories</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% profiles.forEach(function (p) { %>
+            <tr>
+              <td><strong><%= p.name %></strong></td>
+              <td><%= p.age %></td>
+              <td><%= p.heightCm %> cm</td>
+              <td><%= p.weightKg %> kg</td>
+              <td class="text-capitalize"><%= p.activity %></td>
+              <td class="text-capitalize"><%= p.goal %></td>
+              <td class="calories"><%= p.targetCalories %></td>
+              <td class="text-end text-nowrap">
+                <a href="/profiles/<%= p._id %>/edit" class="btn btn-sm btn-outline-dark">Edit</a>
+                <!-- Opens the confirmation pop-up for THIS profile -->
+                <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#delete-<%= p._id %>">Delete</button>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Delete confirmation pop-ups (one per profile) -->
+    <% profiles.forEach(function (p) { %>
+      <div class="modal fade" id="delete-<%= p._id %>" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h2 class="modal-title h5">Delete this profile?</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              Are you sure you want to delete <strong><%= p.name %></strong>? This cannot be undone.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <form method="POST" action="/profiles/<%= p._id %>/delete">
+                <button type="submit" class="btn btn-danger">Yes, delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

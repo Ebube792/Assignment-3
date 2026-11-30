@@ -1,0 +1,66 @@
+<%# Form used by both the "new" and "edit" pages %>
+<div class="container py-4" style="max-width: 640px;">
+  <h1 class="h2 mb-3"><%= heading %></h1>
+
+  <% if (errors) { %>
+    <div class="problems mb-3" role="alert">
+      <strong>Please fix:</strong>
+      <ul class="mb-0"><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul>
+    </div>
+  <% } %>
+
+  <form method="POST" action="<%= action %>" class="card-box" novalidate>
+    <div class="mb-3">
+      <label class="form-label" for="name">Name</label>
+      <input class="form-control" id="name" name="name" value="<%= profile.name || '' %>">
+    </div>
+
+    <div class="row">
+      <div class="col-4 mb-3">
+        <label class="form-label" for="age">Age</label>
+        <input class="form-control" type="number" id="age" name="age" value="<%= profile.age || '' %>">
+      </div>
+      <div class="col-4 mb-3">
+        <label class="form-label" for="heightCm">Height (cm)</label>
+        <input class="form-control" type="number" id="heightCm" name="heightCm" value="<%= profile.heightCm || '' %>">
+      </div>
+      <div class="col-4 mb-3">
+        <label class="form-label" for="weightKg">Weight (kg)</label>
+        <input class="form-control" type="number" step="0.1" id="weightKg" name="weightKg" value="<%= profile.weightKg || '' %>">
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="sex">Sex (used by the formula)</label>
+      <select class="form-select" id="sex" name="sex">
+        <option value="">Choose...</option>
+        <option value="female" <%= profile.sex === 'female' ? 'selected' : '' %>>Female</option>
+        <option value="male" <%= profile.sex === 'male' ? 'selected' : '' %>>Male</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label" for="activity">Activity level</label>
+      <select class="form-select" id="activity" name="activity">
+        <option value="">Choose...</option>
+        <option value="sedentary" <%= profile.activity === 'sedentary' ? 'selected' : '' %>>Sedentary (little exercise)</option>
+        <option value="light" <%= profile.activity === 'light' ? 'selected' : '' %>>Light (1-3 days a week)</option>
+        <option value="moderate" <%= profile.activity === 'moderate' ? 'selected' : '' %>>Moderate (3-5 days a week)</option>
+        <option value="active" <%= profile.activity === 'active' ? 'selected' : '' %>>Very active (6-7 days a week)</option>
+      </select>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label" for="goal">Goal</label>
+      <select class="form-select" id="goal" name="goal">
+        <option value="">Choose...</option>
+        <option value="lose" <%= profile.goal === 'lose' ? 'selected' : '' %>>Lose weight</option>
+        <option value="maintain" <%= profile.goal === 'maintain' ? 'selected' : '' %>>Maintain weight</option>
+        <option value="gain" <%= profile.goal === 'gain' ? 'selected' : '' %>>Build muscle</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-teal"><%= button %></button>
+    <a href="/profiles" class="btn btn-outline-dark">Cancel</a>
+  </form>
+</div>
